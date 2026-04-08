@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Masterclass LangGraph | Guide Complet</title>
+    <style>
+        :root {
+            --bg-dark: #0f172a;
+            --card-dark: #1e293b;
+            --primary: #8b5cf6; /* Violet LangChain */
+            --secondary: #06b6d4; /* Cyan */
+            --accent: #f43f5e; /* Rose pour les boucles */
+            --text-light: #f1f5f9;
+            --text-dim: #94a3b8;
+            --border: #334155;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            line-height: 1.7;
+        }
+
+        header {
+            background: linear-gradient(135deg, #1e1b4b 0%, #4c1d95 100%);
+            padding: 80px 20px;
+            text-align: center;
+            border-bottom: 4px solid var(--primary);
+        }
+
+        header h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            letter-spacing: -1px;
+        }
+
+        header p {
+            color: var(--secondary);
+            font-weight: bold;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: -50px auto 50px;
+            padding: 0 20px;
+        }
+
+        .section-card {
+            background: var(--card-dark);
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 40px;
+            border: 1px solid var(--border);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.3);
+        }
+
+        h2 {
+            color: var(--secondary);
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        h3 {
+            color: var(--primary);
+            margin: 20px 0 10px;
+        }
+
+        p {
+            margin-bottom: 15px;
+            color: var(--text-light);
+        }
+
+        .highlight {
+            background: rgba(139, 92, 246, 0.1);
+            border-left: 4px solid var(--primary);
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 0 10px 10px 0;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .grid-item {
+            background: rgba(15, 23, 42, 0.5);
+            padding: 20px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+        }
+
+        ul {
+            list-style: none;
+            margin-bottom: 20px;
+        }
+
+        li {
+            margin-bottom: 10px;
+            padding-left: 25px;
+            position: relative;
+        }
+
+        li::before {
+            content: "➜";
+            position: absolute;
+            left: 0;
+            color: var(--secondary);
+        }
+
+        code {
+            background: #000;
+            color: #38bdf8;
+            padding: 3px 8px;
+            border-radius: 6px;
+            font-family: 'Fira Code', monospace;
+            font-size: 0.9rem;
+        }
+
+        .footer-note {
+            text-align: center;
+            padding: 40px;
+            color: var(--text-dim);
+            font-size: 0.9rem;
+        }
+
+        .loop-tag {
+            color: var(--accent);
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <p>Intelligence Artificielle Avancée</p>
+        <h1>Exploration de LangGraph</h1>
+    </header>
+
+    <div class="container">
+
+        <div class="section-card">
+            <h2>💎 1. Définition : C'est quoi LangGraph ?</h2>
+            <p>
+                <strong>LangGraph</strong> est une bibliothèque développée par l'équipe de LangChain. Elle permet de construire des applications d'IA sous forme de <strong>graphes d'états cycliques</strong>.
+            </p>
+            <div class="highlight">
+                <strong>Concept clé :</strong> Alors que LangChain classique fonctionne comme une ligne droite (étape A ➜ étape B), LangGraph fonctionne comme un circuit. Il permet à l'IA de faire des boucles, de revenir en arrière, et de réfléchir de manière itérative.
+            </div>
+            <p>
+                En gros, c'est le "cerveau logicel" qui permet à une IA de ne pas seulement répondre, mais de <strong>raisonner</strong>.
+            </p>
+        </div>
+
+        <div class="section-card">
+            <h2>🚀 2. Pourquoi LangGraph est-il important ?</h2>
+            <p>Dans le développement d'agents intelligents, LangGraph résout trois problèmes majeurs :</p>
+            <div class="grid">
+                <div class="grid-item">
+                    <h3>🔄 Auto-Correction</h3>
+                    <p>Si l'IA produit une erreur, le graphe peut la renvoyer vers une étape de correction au lieu de donner une mauvaise réponse à l'utilisateur.</p>
+                </div>
+                <div class="grid-item">
+                    <h3>💾 État Persistant</h3>
+                    <p>Il sauvegarde l'état de la discussion à chaque étape. Si le système plante, il reprend exactement là où il s'était arrêté.</p>
+                </div>
+                <div class="grid-item">
+                    <h3>🤝 Contrôle Humain</h3>
+                    <p>On peut configurer le bot pour qu'il s'arrête et demande une validation humaine avant d'exécuter une action critique.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="section-card">
+            <h2>🏗️ 3. Dans quels projets l'utiliser ?</h2>
+            <p>LangGraph n'est pas nécessaire pour un simple bot de FAQ. Il est indispensable pour :</p>
+            <ul>
+                <li><strong>Agents de recherche :</strong> Des bots qui doivent chercher sur plusieurs sources et synthétiser l'information.</li>
+                <li><strong>Générateurs de code :</strong> Des bots qui écrivent du code, le testent, et le corrigent en boucle jusqu'à ce qu'il fonctionne.</li>
+                <li><strong>Planificateurs de voyages :</strong> Des systèmes qui doivent vérifier des disponibilités et ajuster les choix en temps réel.</li>
+                <li><strong>Workflows complexes :</strong> Tout projet nécessitant plusieurs étapes de validation ou de réflexion.</li>
+            </ul>
+        </div>
+
+        <div class="section-card">
+            <h2>🛠️ 4. Comment utiliser LangGraph ?</h2>
+            <p>Pour construire avec LangGraph, un développeur doit définir quatre éléments principaux :</p>
+            
+            <h3>A. L'État (The State)</h3>
+            <p>C'est la mémoire partagée entre tous les acteurs du bot. C'est souvent un dictionnaire Python qui contient les messages et les variables importantes.</p>
+
+            <h3>B. Les Nœuds (Nodes)</h3>
+            <p>Ce sont les fonctions Python qui effectuent le travail (ex: appeler l'IA, chercher sur le web, calculer un prix).</p>
+
+            <h3>C. Les Arêtes (Edges)</h3>
+            <p>Ce sont les flèches qui relient les nœuds. Elles définissent l'ordre de passage. Il existe des <strong>arêtes conditionnelles</strong> (SI succès ➜ fin, SINON ➜ <span class="loop-tag">recommencer</span>).</p>
+
+            <h3>D. La Compilation</h3>
+            <p>C'est l'étape finale où l'on transforme le schéma en une application fonctionnelle prête à l'emploi avec <code>workflow.compile()</code>.</p>
+        </div>
+
+        <div class="section-card" style="border-top: 4px solid var(--secondary);">
+            <h2>🏁 Conclusion</h2>
+            <p>
+                Maîtriser LangGraph, c'est passer du statut de "développeur de chatbots" à celui de **"concepteur d'agents autonomes"**. C'est la technologie la plus demandée en 2026 pour les projets d'IA d'entreprise sérieux et responsables.
+            </p>
+        </div>
+
+    </div>
+
+    <div class="footer-note">
+        <p>&copy; 2026 - Guide Pédagogique LangGraph pour Développeurs Python</p>
+    </div>
+
+</body>
+</html>
